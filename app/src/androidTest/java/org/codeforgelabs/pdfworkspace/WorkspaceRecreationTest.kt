@@ -17,6 +17,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -221,18 +222,23 @@ class WorkspaceRecreationTest {
                 compose.onNodeWithText("Return").performClick()
                 waitFor(hasText("Page 1 of 3"))
                 waitFor(hasContentDescription(link))
-                repeat(2) { compose.onNodeWithText("+").performClick() }
+                compose.onNodeWithText("+").performClick()
+                waitForVisibleText("125%")
+                compose.onNodeWithText("+").performClick()
+                waitForVisibleText("150%")
                 compose.onNodeWithContentDescription(link).performClick()
                 waitFor(hasText("Page 3 of 3"))
-                compose.onNodeWithText("−").performClick()
-                compose.onNodeWithText("125%").assertIsDisplayed()
+                waitForVisibleText("100%")
+                compose.onNodeWithText("+").performClick()
+                waitForVisibleText("125%")
 
                 scenario.recreate()
 
                 waitFor(hasText("Page 3 of 3"))
+                waitForVisibleText("125%")
                 compose.onNodeWithText("Return").performClick()
                 waitFor(hasText("Page 1 of 3"))
-                compose.onNodeWithText("150%").assertIsDisplayed()
+                waitForVisibleText("150%")
                 compose.onNodeWithText("Return").assertDoesNotExist()
             }
         } finally {
@@ -268,6 +274,12 @@ class WorkspaceRecreationTest {
         compose.onNodeWithText("Go").performClick()
         compose.onNode(hasSetTextAction()).performTextReplacement(page.toString())
         compose.onAllNodesWithText("Go").onLast().performClick()
+    }
+
+    private fun waitForVisibleText(text: String) {
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onNodeWithText(text).isDisplayed()
+        }
     }
 
     private fun waitFor(matcher: SemanticsMatcher) {
