@@ -67,4 +67,4 @@ PDF Workspace was built with AI-assisted development, including OpenAI Codex. AI
 
 ## License
 
-Project source is licensed under [Apache-2.0](LICENSE). The Gradle Wrapper retains its upstream license and notices.
+PDF Workspace is publicly viewable. Salil Harit reserves all rights in the project-owned materials under the [copyright notice](LICENSE). The Gradle Wrapper retains its [upstream Apache-2.0 license](licenses/Apache-2.0.txt) and copyright notices.
