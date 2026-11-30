@@ -1,0 +1,32 @@
+# PDF Workspace — .gitignore
+# Android / Gradle
+local.properties
+*.keystore
+*.jks
+*.p12
+.gradle/
+.kotlin/
+build/
+captures/
+*.apk
+*.aab
+app/release/
+
+# IDE
+.idea/
+.lh/
+.vscode/
+*.iml
+*.iws
+.DS_Store
+Thumbs.db
+
+# User data — never commit
+*.pdf
+extracted_text/
+user_metrics/
+private_*.txt
+
+# Env
+.env
+secrets.properties

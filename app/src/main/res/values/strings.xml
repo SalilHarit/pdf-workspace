@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDF Workspace</string>
+    <string name="external_pdf_access_temporary">Access to this PDF may end when this app session ends.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission
+        android:name="org.codeforgelabs.pdfworkspace.test.permission.READ_FIXTURE"
+        android:protectionLevel="normal" />
+    <uses-permission android:name="org.codeforgelabs.pdfworkspace.test.permission.READ_FIXTURE" />
+    <application>
+        <provider
+            android:name="org.codeforgelabs.pdfworkspace.SyntheticPdfProvider"
+            android:authorities="org.codeforgelabs.pdfworkspace.test.pdfprovider"
+            android:exported="true"
+            android:readPermission="org.codeforgelabs.pdfworkspace.test.permission.READ_FIXTURE"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
